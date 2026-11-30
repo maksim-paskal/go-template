@@ -21,7 +21,7 @@ import (
 )
 
 type Inventory struct {
-	Values map[interface{}]interface{}
+	Values map[any]any
 }
 
 func parseValues(fileName string) (Inventory, error) {
@@ -45,7 +45,7 @@ func parseValues(fileName string) (Inventory, error) {
 	}
 
 	templateData := Inventory{
-		Values: make(map[interface{}]interface{}),
+		Values: make(map[any]any),
 	}
 
 	err = yaml.Unmarshal(tplBytes.Bytes(), &templateData.Values)

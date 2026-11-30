@@ -42,7 +42,7 @@ func main() {
 	if fileValuesLen > 0 {
 		templateData, err = parseValues(*appConfig.values)
 		if err != nil {
-			panic(errors.Wrap(err, fmt.Sprintf("error in parseValues file %s", *appConfig.values)))
+			panic(errors.Wrap(err, "error in parseValues file "+*appConfig.values))
 		}
 	}
 
@@ -51,7 +51,7 @@ func main() {
 	if fileLen > 0 {
 		result, err := parseFromFile(*appConfig.file, templateData)
 		if err != nil {
-			panic(errors.Wrap(err, fmt.Sprintf("error in parseFromFile file %s", *appConfig.file)))
+			panic(errors.Wrap(err, "error in parseFromFile file "+*appConfig.file))
 		}
 
 		fmt.Println(result)
