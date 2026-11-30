@@ -1,4 +1,41 @@
 version: 2
+project_name: go-template
+release:
+  footer: |
+    ## Docker Images
+    - `paskalmaksim/{{.ProjectName}}:{{ .Tag }}`
+docker_manifests:
+- name_template: paskalmaksim/{{.ProjectName}}:{{.Tag}}
+  image_templates:
+  - paskalmaksim/{{.ProjectName}}:{{.Tag}}-amd64
+  - paskalmaksim/{{.ProjectName}}:{{.Tag}}-arm64
+dockers:
+- use: buildx
+  goos: linux
+  goarch: amd64
+  dockerfile: Dockerfile
+  image_templates:
+  - paskalmaksim/{{.ProjectName}}:{{.Tag}}-amd64
+  build_flag_templates:
+  - "--pull"
+  - "--platform=linux/amd64"
+  - "--label=org.opencontainers.image.created={{.Date}}"
+  - "--label=org.opencontainers.image.title={{.ProjectName}}"
+  - "--label=org.opencontainers.image.revision={{.FullCommit}}"
+  - "--label=org.opencontainers.image.version={{.Version}}"
+- use: buildx
+  goos: linux
+  goarch: arm64
+  dockerfile: Dockerfile
+  image_templates:
+  - paskalmaksim/{{.ProjectName}}:{{.Tag}}-arm64
+  build_flag_templates:
+  - "--pull"
+  - "--platform=linux/arm64/v8"
+  - "--label=org.opencontainers.image.created={{.Date}}"
+  - "--label=org.opencontainers.image.title={{.ProjectName}}"
+  - "--label=org.opencontainers.image.revision={{.FullCommit}}"
+  - "--label=org.opencontainers.image.version={{.Version}}"
 archives:
 - formats:
   - binary
