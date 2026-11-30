@@ -20,19 +20,21 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-func goTemplateFunc(t *template.Template) map[string]interface{} {
+func goTemplateFunc(t *template.Template) map[string]any {
 	f := sprig.TxtFuncMap()
 
-	f["include"] = func(name string, data interface{}) (string, error) {
+	f["include"] = func(name string, data any) (string, error) {
 		buf := bytes.NewBuffer(nil)
-		if err := t.ExecuteTemplate(buf, name, data); err != nil {
+
+		err := t.ExecuteTemplate(buf, name, data)
+		if err != nil {
 			return "", err
 		}
 
 		return buf.String(), nil
 	}
 
-	f["toYaml"] = func(v interface{}) string {
+	f["toYaml"] = func(v any) string {
 		data, err := yaml.Marshal(v)
 		if err != nil {
 			// Swallow errors inside of a template.
